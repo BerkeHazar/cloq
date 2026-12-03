@@ -3,3 +3,7 @@
 *.ico binary
 *.ttf binary
 *.rgba binary
+*.AppImage binary
+*.sh text eol=lf
+packaging/AppRun text eol=lf
+*.desktop text eol=lf

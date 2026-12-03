@@ -44,24 +44,21 @@ pub struct Store {
 }
 
 impl Store {
-    /// Exe'nin yanını dener; orası yazılamıyorsa `%APPDATA%\Cloq`'a düşer.
+    /// Exe'nin yanını dener; orası yazılamıyorsa kullanıcı yapılandırma
+    /// klasörüne düşer (Windows: `%APPDATA%\Cloq`, Linux: `~/.config/Cloq`).
     pub fn new() -> Store {
         let exe_dir = std::env::current_exe()
             .ok()
             .and_then(|p| p.parent().map(Path::to_path_buf));
-        let appdata = std::env::var_os("APPDATA")
-            .map(PathBuf::from)
-            .unwrap_or_else(std::env::temp_dir)
-            .join("Cloq")
-            .join("cloq.json");
+        let user_config = user_config_path();
 
         match exe_dir {
             Some(dir) if is_writable(&dir) => Store {
                 path: dir.join("cloq.json"),
-                fallback: Some(appdata),
+                fallback: Some(user_config),
             },
             _ => Store {
-                path: appdata,
+                path: user_config,
                 fallback: None,
             },
         }
@@ -102,6 +99,20 @@ impl Store {
         }
         false
     }
+}
+
+fn user_config_path() -> PathBuf {
+    #[cfg(windows)]
+    let base = std::env::var_os("APPDATA").map(PathBuf::from);
+
+    #[cfg(not(windows))]
+    let base = std::env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")));
+
+    base.unwrap_or_else(std::env::temp_dir)
+        .join("Cloq")
+        .join("cloq.json")
 }
 
 fn is_writable(dir: &Path) -> bool {

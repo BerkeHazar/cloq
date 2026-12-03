@@ -17,14 +17,20 @@ try {
     }
 
     $exe = Join-Path $root 'target\release\cloq.exe'
+    $version = (Select-String -Path (Join-Path $root 'Cargo.toml') -Pattern '^version\s*=\s*"([^"]+)"' |
+        Select-Object -First 1).Matches[0].Groups[1].Value
+    if (-not $version) { throw "Cargo.toml icinde surum bulunamadi" }
+    $parts = @($version.Split('.'))
+    while ($parts.Count -lt 4) { $parts += '0' }
+    $fileVersion = ($parts[0..3] -join '.')
     & $Rcedit $exe `
         --set-icon (Join-Path $root 'assets\icon.ico') `
         --set-version-string 'ProductName' 'Cloq' `
         --set-version-string 'FileDescription' 'Cloq - geri sayim, kronometre ve saat' `
         --set-version-string 'OriginalFilename' 'Cloq.exe' `
         --set-version-string 'CompanyName' 'Cloq' `
-        --set-file-version '1.0.0.0' `
-        --set-product-version '1.0.0.0'
+        --set-file-version $fileVersion `
+        --set-product-version $fileVersion
     if ($LASTEXITCODE -ne 0) { throw "rcedit failed" }
 
     $dist = Join-Path $root 'dist'

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cloq
+GenericName=Clock and Timer
+Comment=Saat, kronometre, geri sayım ve pomodoro
+Exec=cloq
+Icon=cloq
+Terminal=false
+Categories=Utility;Clock;
+Keywords=saat;kronometre;geri sayım;pomodoro;timer;clock;
+StartupWMClass=Cloq

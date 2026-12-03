@@ -5,7 +5,7 @@
 <h1 align="center">Cloq</h1>
 
 <p align="center">
-  Windows için tek dosyalık saat, kronometre, geri sayım ve pomodoro.
+  Windows ve Linux için tek dosyalık saat, kronometre, geri sayım ve pomodoro.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ## Özellikler
 
-- **Tek dosya** — `Cloq.exe` çift tıklanarak çalışır; kurulum, .NET veya WebView gerekmez.
+- **Tek dosya** — Windows'ta `Cloq.exe`, Linux'ta `Cloq-*.AppImage`; kurulum, .NET veya WebView gerekmez.
 - **Saat** — yerel saat ve Türkçe tarih.
 - **Kronometre** — tur süreleri, en iyi/en yavaş tur, panoya kopyalama.
 - **Geri sayım** — hazır süreler, ±1 dk ve büyük süreye tıklayıp serbest süre girme
@@ -29,11 +29,22 @@
 
 ## İndirme
 
-[Releases](../../releases/latest) sayfasından `Cloq.exe` dosyasını indirip çalıştırın.
-Windows 10/11 (64 bit) üzerinde çalışır; USB bellekte de kullanılabilir.
+[Releases](../../releases/latest) sayfasından işletim sisteminize uygun dosyayı indirin.
 
+**Windows** — `Cloq-*-windows-x64.zip` dosyasını açıp `Cloq.exe`'yi çalıştırın.
+Windows 10/11 (64 bit) üzerinde çalışır; USB bellekte de kullanılabilir.
 Exe imzasız olduğu için SmartScreen ilk açılışta uyarabilir:
 **Ek bilgi** → **Yine de çalıştır**.
+
+**Linux** — `Cloq-*-x86_64.AppImage` dosyasını indirip çalıştırılabilir yapın:
+
+```bash
+chmod +x Cloq-1.0.0-x86_64.AppImage
+./Cloq-1.0.0-x86_64.AppImage
+```
+
+AppImage; X11 veya Wayland ve OpenGL çalışan bir masaüstünde çalışır.
+Bazı dağıtımlarda FUSE yoksa `--appimage-extract-and-run` ile açılabilir.
 
 ## Kullanım
 
@@ -53,25 +64,34 @@ Geri sayım dururken büyük süreye tıklayarak kendi sürenizi yazabilirsiniz.
 ## Yapılandırma
 
 Ayarlar anında `cloq.json` dosyasına kaydedilir. Dosya exe'nin yanında tutulur;
-klasör yazılamıyorsa `%APPDATA%\Cloq\cloq.json` kullanılır. Pencere boyutu ve son
-sekme hatırlanır.
+klasör yazılamıyorsa Windows'ta `%APPDATA%\Cloq\cloq.json`, Linux'ta
+`~/.config/Cloq/cloq.json` kullanılır. Pencere boyutu ve son sekme hatırlanır.
 
 ## Geliştirme
 
-Rust stable ve Windows hedefi gerekir.
+Rust stable gerekir.
 
-```powershell
+```bash
 cargo build --release
 cargo test
 ```
 
-Çıktı: `target\release\cloq.exe`.
-
-İkon ve sürüm bilgisiyle birlikte `dist\Cloq.exe` paketlemek için:
+Windows çıktısı: `target\release\cloq.exe`. İkon ve sürüm bilgisiyle birlikte
+`dist\Cloq.exe` paketlemek için:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\pack.ps1
 ```
+
+Linux AppImage üretmek için (Ubuntu 22.04 ve üzeri önerilir):
+
+```bash
+bash scripts/build-appimage.sh
+```
+
+Çıktı: `dist/Cloq-<sürüm>-x86_64.AppImage`. `v*` biçiminde bir etiket
+gönderildiğinde GitHub Actions Windows zip dosyasını ve Linux AppImage'ini
+otomatik oluşturup release'e ekler.
 
 ## Lisans
 
