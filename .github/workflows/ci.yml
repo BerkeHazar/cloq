@@ -36,6 +36,9 @@ jobs:
       - name: Build
         run: cargo build --release --locked
 
+      - name: Build AppImage
+        run: bash scripts/build-appimage.sh
+
   windows:
     name: Windows
     runs-on: windows-latest
