@@ -1,0 +1,59 @@
+Cloq 1.0
+========
+
+Saat, kronometre, geri sayım ve pomodoro. Tek dosya, kurulum yok.
+
+Çalıştırma
+----------
+Cloq.exe dosyasına çift tıklayın. Kurulum, .NET veya WebView gerekmez.
+Windows 10/11 (64 bit) üzerinde çalışır. USB bellekte de çalışır.
+
+Sekmeler
+--------
+1  Saat     2  Kronometre     3  Geri sayım     4  Pomodoro
+Sekmelere fareyle de geçebilirsiniz. Ayarlar düğmesi sağ üsttedir.
+
+Tam ekran
+---------
+F11 açar / kapatır, Esc çıkar. Ayarlar > Tam ekran da kullanılabilir.
+Tam ekranda içerik ekrana göre büyür; pencere boyutu kaydı bozulmaz.
+
+Saat
+----
+Yerel saati 24 saat biçiminde ve Türkçe tarihi gösterir. İnternet gerekmez.
+
+Kronometre
+----------
+Boşluk: başlat / duraklat.  L: tur.  R: sıfırla.
+"kopyala" tüm turları panoya aktarır (sekme ile ayrılmış, Excel'e uygun).
+
+Geri sayım
+----------
+Boşluk: başlat / duraklat.  R: sıfırla.
+Süre çipleri ve -1 / +1 dk düğmeleri. Geri sayım dururken büyük süreye
+tıklayıp kendi sürenizi yazabilirsiniz: 12 (dakika) veya 8:30
+(dakika:saniye). Enter onaylar, Esc iptal eder.
+Süre dolunca ses çalar (Ayarlar > Ses).
+
+Pomodoro
+--------
+Ayarlar > Pomodoro: çalışma, kısa mola, uzun mola süreleri ve tur sayısı.
+Varsayılan: 25 dk çalışma, 5 dk kısa mola; her 4 turda 15 dk uzun mola.
+Bir süre veya tur sayısı değişince döngü baştan başlar.
+Boşluk: başlat / duraklat.  A: atla.  R: sıfırla.
+Çalışma bitince mola kendiliğinden başlar ve ses çalar; mola bitince
+yeni çalışma turunu siz başlatırsınız.
+
+Veriler
+-------
+Ayarlar anında kaydedilir: cloq.json, exe'nin yanında tutulur.
+Klasör yazılamıyorsa %APPDATA%\Cloq\cloq.json kullanılır.
+Pencere boyutu ve son sekme hatırlanır. Kronometre ve pomodoro sayacı saklanmaz.
+
+Not
+---
+Exe imzasız olduğu için Windows SmartScreen ilk çalıştırmada uyarabilir:
+"Ek bilgi" > "Yine de çalıştır".
+
+Yazı tipleri: Barlow ve IBM Plex Mono (SIL Open Font License).
+Lisans metinleri LISANSLAR klasöründedir.
